@@ -3,23 +3,23 @@ package config
 import (
 	"database/sql"
 	"fmt"
+	"os" // Tambahkan ini
 
 	_ "github.com/lib/pq"
-)
-
-const (
-	host     = "localhost"
-	port     = 5432
-	user     = "postgres"
-	password = "postgres"
-	dbname   = "db_bioskop"
 )
 
 var DB *sql.DB
 
 func ConnectDB() {
-	psqlInfo := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=%s sslmode=disable",
-		host, port, user, password, dbname)
+	// Mengambil variabel dari Railway sesuai gambar 2
+	// Kita gunakan format string psqlInfo seperti instruksi gambar 1
+	psqlInfo := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=disable",
+		os.Getenv("PGHOST"),
+		os.Getenv("PGPORT"),
+		os.Getenv("PGUSER"),
+		os.Getenv("PGPASSWORD"),
+		os.Getenv("PGDATABASE"),
+	)
 
 	var err error
 	DB, err = sql.Open("postgres", psqlInfo)
@@ -32,5 +32,5 @@ func ConnectDB() {
 		panic(err)
 	}
 
-	fmt.Println("Successfully connected to database:", dbname)
+	fmt.Println("Successfully connected to database!")
 }
